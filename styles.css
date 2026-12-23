@@ -30,3 +30,16 @@ td{padding-top:14px;padding-bottom:14px}
 .footer{border-top:1px solid #1d2c40;margin-top:8px}
 @media(max-width:760px){.page-heading h1{font-size:27px}.metric-value{font-size:27px}.panel{box-shadow:0 8px 22px #02071335}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Final polish: clearer hierarchy, responsive controls and subtle depth */
+:focus-visible{outline:2px solid #75baff;outline-offset:3px}
+::selection{background:#2b6cb0;color:#fff}
+.nav-link,.button,.icon-button,.more-button,.status-pill{transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.nav-link:active,.button:active,.icon-button:active{transform:scale(.98)}
+.metric-card:after{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#5caeff66,transparent);opacity:.7}
+.metric-card:nth-child(2):after{background:linear-gradient(90deg,transparent,#ff788c88,transparent)}
+.metric-card:nth-child(3):after{background:linear-gradient(90deg,transparent,#f5c36688,transparent)}
+.metric-card:nth-child(4):after{background:linear-gradient(90deg,transparent,#5be0ac88,transparent)}
+.page-heading{position:relative}
+.page-heading:after{content:"";position:absolute;right:2%;top:24px;width:180px;height:95px;pointer-events:none;opacity:.18;background:radial-gradient(circle at 30% 40%,#58a9ff 0 1px,transparent 2px),radial-gradient(circle at 65% 70%,#58a9ff 0 1px,transparent 2px);background-size:23px 23px;mask-image:linear-gradient(90deg,transparent,#000)}
+@media(max-width:760px){.page-heading:after{display:none}.topbar{position:sticky;top:0;background:#080f1cf2;backdrop-filter:blur(14px);z-index:5}.heading-actions .button{white-space:nowrap}}
