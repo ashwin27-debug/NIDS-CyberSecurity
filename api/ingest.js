@@ -20,7 +20,8 @@ export default async function handler(req, res) {
 
   const body = req.body || {};
   const validIp = (value) => typeof value === "string" &&
-    /^(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)$/.test(value);
+    value.split(".").length === 4 &&
+    value.split(".").every((part) => /^\\d{1,3}$/.test(part) && Number(part) >= 0 && Number(part) <= 255);
   const allowedSeverity = ["low", "medium", "high", "critical"];
   const allowedProtocols = ["TCP", "UDP", "ICMP", "OTHER"];
 
