@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090e1a">
+  <meta name="description" content="NIDS network intrusion detection and security monitoring dashboard">
+  <title>NIDS | Security Operations Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="NIDS home">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>NIDS<span class="brand-sub">NETWORK DEFENSE</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-link" href="#traffic"><span class="nav-icon">⌁</span> Traffic analytics</a>
+        <a class="nav-link" href="#events"><span class="nav-icon">◎</span> Security events <span class="nav-count" id="navEventCount">08</span></a>
+        <a class="nav-link" href="#alerts"><span class="nav-icon">♢</span> Alerts</a>
+      </nav>
+      <div class="side-label tools-label">SYSTEM</div>
+      <nav class="nav">
+        <a class="nav-link" href="#sensors"><span class="nav-icon">⌘</span> Sensors</a>
+        <a class="nav-link" href="#reports"><span class="nav-icon">▤</span> Reports</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sensor-card">
+          <div class="sensor-card-top"><span class="pulse-dot"></span> SENSOR STATUS</div>
+          <strong>Awaiting collector</strong>
+          <p>Connect your Python sensor to receive network events.</p>
+          <span class="sensor-tag">DEMO ENVIRONMENT</span>
+        </div>
+        <div class="user-row">
+          <div class="avatar">AD</div>
+          <div><strong>Security Admin</strong><small>Local workspace</small></div>
+          <span class="user-more">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="top-actions">
+          <span class="environment"><span class="pulse-dot"></span> DEMO MODE</span>
+          <button class="icon-button" id="refreshBtn" title="Refresh dashboard" aria-label="Refresh">↻</button>
+          <div class="top-avatar">AD</div>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow">SECURITY OPERATIONS CENTER <span class="eyebrow-line"></span></div>
+          <h1>Network overview<span class="heading-period">.</span></h1>
+          <p class="page-description">Monitor network activity, investigate suspicious events, and review security alerts.</p>
+        </div>
+        <div class="heading-actions">
+          <span class="last-updated" id="lastUpdated">Updated just now</span>
+          <button class="button button-primary" id="exportBtn"><span>↓</span> Export report</button>
+        </div>
+      </section>
+
+      <div class="notice"><span class="notice-icon">ⓘ</span><div><strong>Demo data is being displayed.</strong> Live monitoring starts after your authorized Python collector and API are connected.</div><button id="dismissNotice" aria-label="Dismiss notice">×</button></div>
+
+      <section class="metrics-grid" aria-label="Security metrics">
+        <article class="metric-card">
+          <div class="metric-top"><span>Total events</span><span class="metric-icon blue">⌁</span></div>
+          <div class="metric-value" id="totalEvents">1,284</div>
+          <div class="metric-foot"><span class="metric-neutral">Sample dataset</span><span class="metric-caption">Recorded events</span></div>
+          <div class="sparkline spark-blue"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span>High / Critical</span><span class="metric-icon red">⌁</span></div>
+          <div class="metric-value" id="highEvents">18</div>
+          <div class="metric-foot"><span class="metric-status status-red">Needs review</span><span class="metric-caption">Elevated severity</span></div>
+          <div class="sparkline spark-red"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span>Open alerts</span><span class="metric-icon amber">♢</span></div>
+          <div class="metric-value" id="openAlerts">07</div>
+          <div class="metric-foot"><span class="metric-status status-amber">Unresolved</span><span class="metric-caption">Require attention</span></div>
+          <div class="sparkline spark-amber"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span>Active sensors</span><span class="metric-icon green">⌖</span></div>
+          <div class="metric-value" id="activeSensors">00<span class="metric-unit"> / 01</span></div>
+          <div class="metric-foot"><span class="metric-status status-muted">Not connected</span><span class="metric-caption">Collector health</span></div>
+          <div class="sparkline spark-green"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+      </section>
+
+      <section class="content-grid" id="traffic">
+        <article class="panel traffic-panel">
+          <div class="panel-header">
+            <div><div class="panel-kicker">NETWORK ACTIVITY</div><h2>Traffic &amp; event volume</h2></div>
+            <div class="chart-legend"><span><i class="legend-blue"></i> Events</span><span><i class="legend-purple"></i> Baseline</span></div>
+          </div>
+          <div class="chart-summary"><strong>1,284</strong><span>events in sample window</span></div>
+          <div class="chart-wrap"><canvas id="trafficChart" aria-label="Sample network event volume chart"></canvas></div>
+          <div class="chart-axis"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>Now</span></div>
+        </article>
+        <article class="panel protocol-panel">
+          <div class="panel-header"><div><div class="panel-kicker">PROTOCOL BREAKDOWN</div><h2>Traffic mix</h2></div><button class="more-button" aria-label="More options">•••</button></div>
+          <div class="donut-area"><div class="donut-chart"><div class="donut-center"><strong>100%</strong><span>Sample traffic</span></div></div></div>
+          <div class="protocol-list">
+            <div><span class="protocol-name"><i class="protocol-dot tcp"></i>TCP</span><strong>54%</strong><span class="protocol-bar"><i style="width:54%"></i></span></div>
+            <div><span class="protocol-name"><i class="protocol-dot udp"></i>UDP</span><strong>27%</strong><span class="protocol-bar"><i style="width:27%"></i></span></div>
+            <div><span class="protocol-name"><i class="protocol-dot dns"></i>DNS</span><strong>13%</strong><span class="protocol-bar"><i style="width:13%"></i></span></div>
+            <div><span class="protocol-name"><i class="protocol-dot other"></i>Other</span><strong>6%</strong><span class="protocol-bar"><i style="width:6%"></i></span></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel events-panel" id="events">
+        <div class="panel-header events-heading">
+          <div><div class="panel-kicker">THREAT INTELLIGENCE</div><h2>Recent security events</h2><p class="panel-subtitle">Review and filter the latest sample detections.</p></div>
+          <div class="table-actions"><label class="search-box"><span>⌕</span><input id="eventSearch" type="search" placeholder="Search IP or event..." aria-label="Search events"></label><select id="severityFilter" aria-label="Filter by severity"><option value="all">All severity</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
+        </div>
+        <div class="table-scroll"><table><thead><tr><th>EVENT</th><th>SOURCE IP</th><th>DESTINATION IP</th><th>PROTOCOL</th><th>SEVERITY</th><th>DETECTED</th></tr></thead><tbody id="eventsBody"></tbody></table></div>
+        <div class="table-footer"><span id="eventCount">Showing 8 sample events</span><span>Sample records <span class="footer-dot">•</span> Not live telemetry</span></div>
+      </section>
+
+      <section class="bottom-grid" id="alerts">
+        <article class="panel alert-panel">
+          <div class="panel-header"><div><div class="panel-kicker">REQUIRES ATTENTION</div><h2>Latest alerts</h2></div><a href="#events" class="text-link">View events ↗</a></div>
+          <div class="alert-list" id="alertList"></div>
+        </article>
+        <article class="panel sensor-panel" id="sensors">
+          <div class="panel-header"><div><div class="panel-kicker">COLLECTOR HEALTH</div><h2>Sensor status</h2></div><span class="status-pill offline"><i></i> Offline</span></div>
+          <div class="sensor-empty"><div class="sensor-graphic">⌁</div><strong>No collector connected</strong><p>Your dashboard is ready. Run the Python collector on a network you own or are authorized to monitor, then connect its API.</p><a href="README.md" class="text-link">View setup guide ↗</a></div>
+        </article>
+      </section>
+      <footer class="footer" id="reports"><span>© 2026 NIDS · Network Intrusion Detection System</span><span>Dashboard UI · Demo mode</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
