@@ -414,11 +414,11 @@ button, input, select, textarea { font: inherit; }
 .table-scroll { overflow-x: auto; margin: 0 -22px; }
 table { width: 100%; border-collapse: collapse; white-space: nowrap; }
 thead { background: var(--surface-soft); border-block: 1px solid var(--line); }
-th { text-align: left; color: var(--muted); font: 700 9.5px "JetBrains Mono", monospace; letter-spacing: 1px; padding: 12px 18px; }
+th { text-align: left; color: var(--muted); font: 700 9.5px "JetBrains Mono", monospace; letter-spacing: 0.8px; padding: 11px 12px; }
 .sort-btn { border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; padding: 0; }
 .sort-btn:hover { color: var(--primary-dark); }
 .sort-ind { opacity: 0.55; }
-td { padding: 13px 18px; color: var(--text-soft); font-size: 12.5px; border-bottom: 1px solid #f1f5f9; }
+td { padding: 12px 12px; color: var(--text-soft); font-size: 12px; border-bottom: 1px solid #f1f5f9; }
 tbody tr { cursor: pointer; transition: background .14s ease; }
 tbody tr:last-child td { border-bottom: 0; }
 tbody tr:hover { background: #f0f9ff; }
