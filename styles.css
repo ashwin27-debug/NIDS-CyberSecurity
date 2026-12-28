@@ -499,10 +499,10 @@ button, input, select { font: inherit; }
 
 .spark-svg {
   position: absolute;
-  right: 12px;
-  bottom: 10px;
-  width: 96px;
-  height: 30px;
+  right: 16px;
+  top: 62px;
+  width: 74px;
+  height: 26px;
   opacity: 0.9;
   pointer-events: none;
 }
