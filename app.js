@@ -167,13 +167,13 @@ function renderProtocolMix() {
 
   $("donutTotal").textContent = String(events.length);
   $("donutChart").style.background =
-    `conic-gradient(#22d3ee 0 ${pTcp}%, #818cf8 ${pTcp}% ${pTcp + pUdp}%, #5eead4 ${pTcp + pUdp}% ${pTcp + pUdp + pDns}%, #64748b ${pTcp + pUdp + pDns}% 100%)`;
+    `conic-gradient(#0284c7 0 ${pTcp}%, #6366f1 ${pTcp}% ${pTcp + pUdp}%, #0d9488 ${pTcp + pUdp}% ${pTcp + pUdp + pDns}%, #94a3b8 ${pTcp + pUdp + pDns}% 100%)`;
 
   const items = [
-    { name: "TCP", color: "#22d3ee", val: pTcp },
-    { name: "UDP", color: "#818cf8", val: pUdp },
-    { name: "DNS", color: "#5eead4", val: pDns },
-    { name: "Other", color: "#64748b", val: pOth }
+    { name: "TCP", color: "#0284c7", val: pTcp },
+    { name: "UDP", color: "#6366f1", val: pUdp },
+    { name: "DNS", color: "#0d9488", val: pDns },
+    { name: "Other", color: "#94a3b8", val: pOth }
   ];
   $("protocolList").innerHTML = items.map((it) => `
     <div>
@@ -274,7 +274,7 @@ function drawTrafficChart(hoverIdx = -1) {
   for (let i = 0; i < 4; i++) {
     const y = pad.top + (ch / 3) * i;
     ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y);
-    ctx.strokeStyle = "rgba(148, 163, 184, 0.14)"; ctx.lineWidth = 1;
+    ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
     ctx.setLineDash([4, 6]); ctx.stroke(); ctx.setLineDash([]);
   }
 
@@ -283,8 +283,8 @@ function drawTrafficChart(hoverIdx = -1) {
   chartPoints = ds.values.map((v, i) => ({ ...pt(ds.values, i), v, base: ds.base[i], label: ds.times[i] }));
 
   const grad = ctx.createLinearGradient(0, pad.top, 0, h);
-  grad.addColorStop(0, "rgba(34, 211, 238, 0.30)");
-  grad.addColorStop(1, "rgba(34, 211, 238, 0)");
+  grad.addColorStop(0, "rgba(2, 132, 199, 0.22)");
+  grad.addColorStop(1, "rgba(2, 132, 199, 0.01)");
   ctx.beginPath();
   ds.values.forEach((v, i) => { const p = pt(ds.values, i); i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); });
   ctx.lineTo(w - pad.right, h - pad.bottom); ctx.lineTo(pad.left, h - pad.bottom); ctx.closePath();
@@ -295,17 +295,17 @@ function drawTrafficChart(hoverIdx = -1) {
     arr.forEach((v, i) => { const p = pt(arr, i); i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); });
     ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
   };
-  line(ds.base, "#818cf8", 1.7);
-  line(ds.values, "#22d3ee", 2.4);
+  line(ds.base, "#6366f1", 1.8);
+  line(ds.values, "#0284c7", 2.6);
 
   const fIdx = hoverIdx >= 0 ? hoverIdx : ds.values.length - 1;
   const fp = pt(ds.values, fIdx);
   if (hoverIdx >= 0) {
     ctx.beginPath(); ctx.moveTo(fp.x, pad.top); ctx.lineTo(fp.x, h - pad.bottom);
-    ctx.strokeStyle = "rgba(34, 211, 238, 0.4)"; ctx.lineWidth = 1; ctx.stroke();
+    ctx.strokeStyle = "rgba(2, 132, 199, 0.35)"; ctx.lineWidth = 1; ctx.stroke();
   }
-  ctx.beginPath(); ctx.arc(fp.x, fp.y, 4.5, 0, Math.PI * 2);
-  ctx.fillStyle = "#5eead4"; ctx.fill(); ctx.strokeStyle = "#082032"; ctx.lineWidth = 3; ctx.stroke();
+  ctx.beginPath(); ctx.arc(fp.x, fp.y, 4.8, 0, Math.PI * 2);
+  ctx.fillStyle = "#0284c7"; ctx.fill(); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.6; ctx.stroke();
 }
 
 const trafficCanvas = $("trafficChart");
@@ -339,7 +339,7 @@ function openDrawer(id) {
       <span class="triage-badge triage-${escapeHTML(ev.status)}">${escapeHTML(ev.status)}</span>
       <span class="protocol-label">${escapeHTML(ev.rule || "WEB-RULE")}</span>
     </div>
-    <p style="margin:0;color:#b8c8dc;font-size:13px;line-height:1.6">${escapeHTML(ev.desc || "Detected via browser-based log analysis.")}</p>
+    <p style="margin:0;color:#334155;font-size:13px;line-height:1.6">${escapeHTML(ev.desc || "Detected via browser-based log analysis.")}</p>
     <div class="kv-grid">
       <div class="kv-box"><small>SOURCE IP</small><strong>${escapeHTML(ev.source)} <button type="button" class="mini-copy" data-copy="${escapeHTML(ev.source)}">Copy</button></strong></div>
       <div class="kv-box"><small>DESTINATION IP</small><strong>${escapeHTML(ev.destination)} <button type="button" class="mini-copy" data-copy="${escapeHTML(ev.destination)}">Copy</button></strong></div>
