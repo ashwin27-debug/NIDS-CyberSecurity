@@ -398,6 +398,8 @@ function switchModalTab(name) {
 function openAnalyzer(tab = "logs") {
   renderRulesList();
   switchModalTab(tab);
+  $("analyzeResult").textContent = "";
+  $("analyzeResult").classList.remove("error");
   analyzerModal.classList.add("open");
   analyzerModal.setAttribute("aria-hidden", "false");
   document.body.classList.add("no-scroll");
@@ -524,15 +526,20 @@ function parseRawLogs(raw) {
 }
 
 function importLogText(text) {
+  const resEl = $("analyzeResult");
   const parsed = parseRawLogs(text);
   if (!parsed.length) {
-    $("analyzeResult").textContent = "No valid log entries found. Try clicking 'Load sample logs'.";
+    resEl.classList.add("error");
+    resEl.textContent = "Please paste log text, upload a file, or click 'Load sample logs' first.";
     return;
   }
   events = [...parsed.reverse(), ...events].slice(0, 100);
   saveEvents();
   const matched = parsed.filter((p) => p.rule !== "LOG-IMP" && p.rule !== "JSON-IMP").length;
-  $("analyzeResult").textContent = `Imported ${parsed.length} event(s) — ${matched} matched active JS detection rules.`;
+  resEl.classList.remove("error");
+  resEl.innerHTML = `<span>Imported <strong>${parsed.length}</strong> event(s) — <strong>${matched}</strong> matched active JS rules.</span><button type="button" class="view-table-btn" id="jumpToTableBtn">View in table →</button>`;
+  const jumpBtn = $("jumpToTableBtn");
+  if (jumpBtn) jumpBtn.addEventListener("click", () => { closeAnalyzer(); $("events").scrollIntoView({ behavior: "smooth" }); });
   ranges["24h"].values = [...ranges["24h"].values.slice(1), Math.min(99, 40 + parsed.length * 8)];
   renderEvents(parsed.map((p) => p.id));
   renderAlerts();
@@ -543,12 +550,19 @@ function importLogText(text) {
 $("runAnalyzeBtn").addEventListener("click", () => importLogText($("logPaste").value));
 $("loadSampleLogsBtn").addEventListener("click", () => {
   $("logPaste").value = sampleLogText;
+  $("analyzeResult").classList.remove("error");
   $("analyzeResult").textContent = "Sample logs loaded — click 'Analyze & Import' to run JS detection rules.";
+});
+$("clearLogsBtn").addEventListener("click", () => {
+  $("logPaste").value = "";
+  $("analyzeResult").classList.remove("error");
+  $("analyzeResult").textContent = "";
 });
 
 const dropZone = $("dropZone");
 const fileInput = $("logFileInput");
-$("browseFileBtn").addEventListener("click", () => fileInput.click());
+$("browseFileBtn").addEventListener("click", (e) => { e.stopPropagation(); fileInput.click(); });
+dropZone.addEventListener("click", () => fileInput.click());
 fileInput.addEventListener("change", () => {
   const file = fileInput.files[0];
   if (!file) return;
