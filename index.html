@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#060b14">
   <link rel="icon" type="image/svg+xml" href="./assets/nids-icon.svg">
   <link rel="apple-touch-icon" href="./assets/nids-icon.svg">
-  <meta name="description" content="NIDS — Network Intrusion Detection System and Security Operations Dashboard">
-  <title>NIDS | Security Operations Dashboard</title>
+  <meta name="description" content="NIDS — 100% Web-Based Network Intrusion Detection & Log Analysis Dashboard">
+  <title>NIDS | Web-Based SOC Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -44,27 +44,32 @@
         </a>
       </nav>
 
-      <div class="side-label tools-label">SYSTEM</div>
+      <div class="side-label tools-label">WEB ENGINE</div>
       <nav class="nav">
-        <a class="nav-link" href="#sensors">
+        <a class="nav-link" href="#engine">
           <svg class="nav-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
-          Sensors
+          Detection engine
         </a>
-        <button class="nav-link nav-btn-link" type="button" id="openSetupBtn">
-          <svg class="nav-svg" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-          Collector setup
+        <button class="nav-link nav-btn-link" type="button" id="openAnalyzerBtn">
+          <svg class="nav-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Log analyzer
+        </button>
+        <button class="nav-link nav-btn-link" type="button" id="openRulesBtn">
+          <svg class="nav-svg" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          JS detection rules
+          <span class="nav-count cyan" id="navRuleCount">6</span>
         </button>
       </nav>
 
       <div class="sidebar-bottom">
-        <div class="sensor-card" id="sidebarSensorCard">
+        <div class="sensor-card" id="sidebarEngineCard">
           <div class="sensor-card-top">
-            <span class="pulse-dot amber" id="sidebarDot"></span>
-            <span id="sidebarSensorLabel">SENSOR STATUS</span>
+            <span class="pulse-dot cyan" id="sidebarDot"></span>
+            <span id="sidebarEngineLabel">BROWSER ENGINE</span>
           </div>
-          <strong id="sidebarSensorState">Awaiting collector</strong>
-          <p id="sidebarSensorText">Run the Python sensor on an authorized network to stream live telemetry.</p>
-          <span class="sensor-tag" id="sidebarSensorTag">DEMO ENVIRONMENT</span>
+          <strong id="sidebarEngineState">Ready · 100% Web</strong>
+          <p id="sidebarEngineText">Analyze CSV, JSON, or raw network logs directly inside your browser — no installation required.</p>
+          <span class="sensor-tag sim" id="sidebarEngineTag">CLIENT-SIDE JS</span>
         </div>
 
         <div class="user-row">
@@ -73,7 +78,7 @@
             <strong>Ashwin J</strong>
             <small>Security Admin · SOC</small>
           </div>
-          <span class="user-badge" title="Workspace online">●</span>
+          <span class="user-badge" title="Engine active">●</span>
         </div>
       </div>
     </aside>
@@ -87,13 +92,13 @@
         <div class="breadcrumb">Workspace <span>/</span> <strong id="crumbCurrent">Overview</strong></div>
 
         <div class="top-actions">
-          <button class="sim-toggle" id="simToggle" type="button" aria-pressed="false" title="Toggle simulated live event feed">
+          <button class="sim-toggle" id="simToggle" type="button" aria-pressed="false" title="Toggle simulated live event stream">
             <span class="sim-dot"></span>
             <span id="simLabel">Simulate feed</span>
           </button>
-          <span class="environment" id="envBadge">
-            <span class="pulse-dot amber"></span>
-            <span id="envText">DEMO MODE</span>
+          <span class="environment sim" id="envBadge">
+            <span class="pulse-dot cyan"></span>
+            <span id="envText">WEB MODE</span>
           </span>
           <button class="icon-button" id="refreshBtn" type="button" title="Refresh dashboard" aria-label="Refresh dashboard">
             <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
@@ -105,18 +110,18 @@
       <section class="page-heading">
         <div>
           <div class="eyebrow">
-            <span class="eyebrow-chip">SOC</span>
+            <span class="eyebrow-chip">100% WEB</span>
             SECURITY OPERATIONS CENTER
             <span class="eyebrow-line"></span>
           </div>
           <h1>Network overview<span class="heading-period">.</span></h1>
-          <p class="page-description">Monitor network traffic, triage suspicious packets, and manage intrusion alerts from one workspace.</p>
+          <p class="page-description">Analyze network logs, run client-side intrusion rules, triage alerts, and simulate traffic directly in your browser.</p>
         </div>
         <div class="heading-actions">
-          <span class="last-updated" id="lastUpdated">Updated just now</span>
-          <button class="button button-ghost" id="setupHeaderBtn" type="button">
-            <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-            Connect sensor
+          <span class="last-updated" id="lastUpdated">Saved locally</span>
+          <button class="button button-ghost" id="analyzerHeaderBtn" type="button">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Analyze logs
           </button>
           <button class="button button-primary" id="exportBtn" type="button">
             <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -125,11 +130,11 @@
         </div>
       </section>
 
-      <div class="notice" id="demoNotice">
+      <div class="notice info" id="demoNotice">
         <span class="notice-icon">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
         </span>
-        <div><strong>Demo telemetry active.</strong> Events, alerts, and charts use sample data until your authorized Python collector and API are connected.</div>
+        <div><strong>Fully browser-based.</strong> Everything runs locally in JavaScript with zero server setup. Upload or paste logs in <strong>Analyze logs</strong> — data never leaves your device.</div>
         <button id="dismissNotice" type="button" aria-label="Dismiss notice">×</button>
       </div>
 
@@ -144,7 +149,7 @@
           </div>
           <div class="metric-value" id="totalEvents">1,284</div>
           <div class="metric-foot">
-            <span class="metric-chip cyan">+12.4% sample</span>
+            <span class="metric-chip cyan" id="eventSourceChip">Sample + Local</span>
             <span class="metric-caption">In window</span>
           </div>
           <svg class="spark-svg" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
@@ -161,7 +166,7 @@
               <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             </span>
           </div>
-          <div class="metric-value" id="highEvents">18</div>
+          <div class="metric-value" id="highEvents">04</div>
           <div class="metric-foot">
             <span class="metric-chip red">Needs review</span>
             <span class="metric-caption">Elevated risk</span>
@@ -194,15 +199,15 @@
 
         <article class="metric-card accent-green">
           <div class="metric-top">
-            <span>Active sensors</span>
+            <span>Active JS rules</span>
             <span class="metric-icon green">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </span>
           </div>
-          <div class="metric-value" id="activeSensors">00<span class="metric-unit"> / 01</span></div>
+          <div class="metric-value" id="activeRulesKpi">06<span class="metric-unit"> / 06</span></div>
           <div class="metric-foot">
-            <span class="metric-chip muted" id="sensorMetricChip">Offline</span>
-            <span class="metric-caption">Collector health</span>
+            <span class="metric-chip green" id="engineMetricChip">Online</span>
+            <span class="metric-caption">In-browser</span>
           </div>
           <svg class="spark-svg" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
             <defs><linearGradient id="spG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity=".35"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></linearGradient></defs>
@@ -239,7 +244,7 @@
           </div>
 
           <div class="chart-wrap">
-            <canvas id="trafficChart" aria-label="Sample network event volume chart"></canvas>
+            <canvas id="trafficChart" aria-label="Network event volume chart"></canvas>
             <div class="chart-tooltip" id="chartTooltip" aria-hidden="true"></div>
           </div>
           <div class="chart-axis" id="chartAxis"></div>
@@ -251,22 +256,17 @@
               <div class="panel-kicker">PROTOCOL BREAKDOWN</div>
               <h2>Traffic mix</h2>
             </div>
-            <span class="proto-pill">Sample</span>
+            <span class="proto-pill" id="protoModeLabel">Live JS</span>
           </div>
           <div class="donut-area">
-            <div class="donut-chart">
+            <div class="donut-chart" id="donutChart">
               <div class="donut-center">
-                <strong id="donutTotal">1.28k</strong>
-                <span>Packets</span>
+                <strong id="donutTotal">8</strong>
+                <span>Events</span>
               </div>
             </div>
           </div>
-          <div class="protocol-list">
-            <div><span class="protocol-name"><i class="protocol-dot tcp"></i>TCP</span><strong>54%</strong><span class="protocol-bar"><i style="width:54%"></i></span></div>
-            <div><span class="protocol-name"><i class="protocol-dot udp"></i>UDP</span><strong>27%</strong><span class="protocol-bar"><i style="width:27%"></i></span></div>
-            <div><span class="protocol-name"><i class="protocol-dot dns"></i>DNS</span><strong>13%</strong><span class="protocol-bar"><i style="width:13%"></i></span></div>
-            <div><span class="protocol-name"><i class="protocol-dot other"></i>Other</span><strong>6%</strong><span class="protocol-bar"><i style="width:6%"></i></span></div>
-          </div>
+          <div class="protocol-list" id="protocolList"></div>
         </article>
       </section>
 
@@ -275,7 +275,7 @@
         <div class="panel-header events-heading">
           <div>
             <div class="panel-kicker">THREAT INTELLIGENCE</div>
-            <h2>Recent security events</h2>
+            <h2>Security events</h2>
             <p class="panel-subtitle">Click any row to inspect details, copy IPs, or update triage status.</p>
           </div>
           <div class="table-actions">
@@ -290,6 +290,7 @@
               <option value="medium">Medium</option>
               <option value="low">Low</option>
             </select>
+            <button type="button" class="button button-ghost" id="resetDemoBtn" title="Restore default sample events">Reset</button>
           </div>
         </div>
 
@@ -318,8 +319,8 @@
           </table>
         </div>
         <div class="table-footer">
-          <span id="eventCount">Showing 8 of 8 sample events</span>
-          <span>Click a row to inspect <span class="footer-dot">•</span> Sample records</span>
+          <span id="eventCount">Showing 8 of 8 events</span>
+          <span>Click a row to inspect <span class="footer-dot">•</span> Stored locally in browser</span>
         </div>
       </section>
 
@@ -336,31 +337,31 @@
           <div class="alert-list" id="alertList"></div>
         </article>
 
-        <article class="panel sensor-panel" id="sensors">
+        <article class="panel sensor-panel" id="engine">
           <div class="panel-header">
             <div>
-              <div class="panel-kicker">COLLECTOR HEALTH</div>
-              <h2>Sensor status</h2>
+              <div class="panel-kicker">CLIENT-SIDE ENGINE</div>
+              <h2>Web detection engine</h2>
             </div>
-            <span class="status-pill offline" id="sensorStatusPill"><i></i> Offline</span>
+            <span class="status-pill sim" id="engineStatusPill"><i></i> Active</span>
           </div>
           <div class="sensor-empty">
             <div class="sensor-graphic">
               <img src="./assets/nids-icon.svg" alt="NIDS shield icon">
             </div>
-            <strong id="sensorTitle">No collector connected</strong>
-            <p id="sensorCopy">Your dashboard is ready. Run the Python collector on a network you own or are authorized to monitor, then link its API endpoint.</p>
+            <strong id="engineTitle">Running 100% in your browser</strong>
+            <p id="engineCopy">No external tools or scripts needed. Paste or upload CSV, JSON, or firewall log files to detect threats, calculate protocol stats, and triage incidents right here.</p>
             <div class="sensor-btns">
-              <button type="button" class="button button-primary" id="openSetupBtn2">Connect Collector</button>
-              <a href="https://github.com/ashwin27-debug/NIDS-CyberSecurity#readme" target="_blank" rel="noopener noreferrer" class="text-link">Setup Guide ↗</a>
+              <button type="button" class="button button-primary" id="openAnalyzerBtn2">Analyze Logs</button>
+              <button type="button" class="button button-ghost" id="openRulesBtn2">Manage Rules</button>
             </div>
           </div>
         </article>
       </section>
 
       <footer class="footer" id="reports">
-        <span>© 2026 <strong>NIDS</strong> · Network Intrusion Detection System · Built by Ashwin J</span>
-        <span id="footerMode">SOC Dashboard v2.0 · Demo Mode</span>
+        <span>© 2026 <strong>NIDS</strong> · 100% Web-Based SOC Dashboard · Built by Ashwin J</span>
+        <span id="footerMode">Client-Side Engine v2.0 · Local Browser Storage</span>
       </footer>
     </main>
   </div>
@@ -378,29 +379,75 @@
     <div class="drawer-body" id="drawerBody"></div>
   </aside>
 
-  <!-- Collector Setup Modal -->
-  <div class="modal-backdrop" id="setupModal" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
-      <button type="button" class="drawer-close modal-x" id="setupClose" aria-label="Close setup guide">×</button>
-      <div class="panel-kicker">PYTHON COLLECTOR</div>
-      <h3 id="setupTitle">Connect an authorized sensor</h3>
-      <p class="modal-sub">Run the collector on a lab machine or network you own/are authorized to monitor. Never commit secrets to GitHub.</p>
-      <div class="code-box">
-        <div class="code-box-head">
-          <span>collector/agent.py</span>
-          <button type="button" class="mini-copy" id="copySetupBtn">Copy</button>
+  <!-- Web Log Analyzer / Manual Entry / JS Rules Modal -->
+  <div class="modal-backdrop" id="analyzerModal" aria-hidden="true">
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="analyzerTitle">
+      <button type="button" class="drawer-close modal-x" id="analyzerClose" aria-label="Close web analyzer">×</button>
+      <div class="panel-kicker">100% CLIENT-SIDE JAVASCRIPT</div>
+      <h3 id="analyzerTitle">Web Detection Engine</h3>
+
+      <div class="modal-tabs" role="tablist" aria-label="Analyzer tools">
+        <button type="button" class="modal-tab active" data-mtab="logs" role="tab" aria-selected="true">Log Analyzer</button>
+        <button type="button" class="modal-tab" data-mtab="manual" role="tab" aria-selected="false">Add Event</button>
+        <button type="button" class="modal-tab" data-mtab="rules" role="tab" aria-selected="false">JS Rules</button>
+      </div>
+
+      <!-- Tab 1: Paste / Upload Logs -->
+      <div class="tab-pane active" id="pane-logs">
+        <p class="modal-sub">Upload a <code>.csv</code>, <code>.json</code>, <code>.log</code>, or <code>.txt</code> file, or paste network log lines below. Parsing runs locally in your browser — nothing is uploaded anywhere.</p>
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="logFileInput" accept=".csv,.json,.log,.txt" hidden>
+          <p><strong>Drop a log file here</strong> or <button type="button" class="link-btn" id="browseFileBtn">browse from device</button></p>
+          <small>Supports CSV, JSON arrays, or raw text lines containing IPs / TCP / UDP / DNS / ICMP</small>
         </div>
-        <pre id="setupCmd">cd collector
-pip install -r requirements.txt
-cp .env.example .env
-python agent.py</pre>
+        <textarea id="logPaste" class="log-textarea" placeholder="Example log line:&#10;2026-12-28 10:15:22 SRC=192.168.1.44 DST=203.0.113.9 PROTO=TCP PORT=22 SSH repeated login attempt&#10;192.168.1.18 -> 8.8.8.8 DNS query spike"></textarea>
+        <div class="modal-actions">
+          <button type="button" class="button button-primary" id="runAnalyzeBtn">Analyze &amp; Import</button>
+          <button type="button" class="button button-ghost" id="loadSampleLogsBtn">Load sample logs</button>
+          <button type="button" class="button button-ghost" id="exportJsonBtn">Export JSON</button>
+        </div>
+        <div class="analyze-result" id="analyzeResult" aria-live="polite"></div>
       </div>
-      <div class="modal-note">
-        <strong>Architecture:</strong> Lab Network → Python Collector → Authenticated <code>/api/ingest</code> → Neon PostgreSQL → Dashboard.
+
+      <!-- Tab 2: Manual Test Event -->
+      <div class="tab-pane" id="pane-manual">
+        <p class="modal-sub">Create a custom security event to test alerts, severity filtering, and triage workflows right in your browser.</p>
+        <form id="manualEventForm" class="manual-form">
+          <label>Event name<input id="mName" required placeholder="e.g. Port scan detected"></label>
+          <div class="form-row-2">
+            <label>Source IP<input id="mSrc" required value="192.168.1.50"></label>
+            <label>Destination IP<input id="mDst" required value="192.168.1.1"></label>
+          </div>
+          <div class="form-row-3">
+            <label>Protocol
+              <select id="mProto">
+                <option>TCP</option>
+                <option>UDP</option>
+                <option>DNS</option>
+                <option>ICMP</option>
+              </select>
+            </label>
+            <label>Port<input id="mPort" value="443"></label>
+            <label>Severity
+              <select id="mSev">
+                <option value="critical">Critical</option>
+                <option value="high" selected>High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+          </div>
+          <label>Description<textarea id="mDesc" rows="2" placeholder="Optional event details..."></textarea></label>
+          <div class="modal-actions">
+            <button type="submit" class="button button-primary">Add Event to Dashboard</button>
+          </div>
+        </form>
       </div>
-      <div class="modal-actions">
-        <a href="https://github.com/ashwin27-debug/NIDS-CyberSecurity/tree/main/collector" target="_blank" rel="noopener noreferrer" class="button button-primary">Open collector/ on GitHub ↗</a>
-        <button type="button" class="button button-ghost" id="setupDoneBtn">Close</button>
+
+      <!-- Tab 3: JS Detection Rules -->
+      <div class="tab-pane" id="pane-rules">
+        <p class="modal-sub">Toggle the client-side JavaScript detection rules used by the Log Analyzer. Settings save automatically in your browser.</p>
+        <div class="rules-list" id="rulesList"></div>
       </div>
     </div>
   </div>
