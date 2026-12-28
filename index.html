@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#060b14">
-  <link rel="icon" type="image/svg+xml" href="./assets/nids-icon.svg">
-  <link rel="apple-touch-icon" href="./assets/nids-icon.svg">
+  <meta name="theme-color" content="#f3f6fb">
+  <link rel="icon" type="image/svg+xml" href="./assets/nids-icon.svg?v=4">
+  <link rel="apple-touch-icon" href="./assets/nids-icon.svg?v=4">
   <meta name="description" content="NIDS — 100% Web-Based Network Intrusion Detection & Log Analysis Dashboard">
   <title>NIDS | Web-Based SOC Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
@@ -19,7 +19,7 @@
     <!-- Sidebar -->
     <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
       <a class="brand" href="#overview" aria-label="NIDS Home">
-        <img class="brand-logo" src="./assets/nids-logo.svg" alt="NIDS — Network Intrusion Detection System">
+        <img class="brand-logo" src="./assets/nids-logo.svg?v=4" alt="NIDS — Network Intrusion Detection System">
       </a>
 
       <div class="side-label">WORKSPACE</div>
@@ -153,9 +153,9 @@
             <span class="metric-caption">In window</span>
           </div>
           <svg class="spark-svg" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="spC" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22d3ee" stop-opacity=".4"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>
+            <defs><linearGradient id="spC" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7" stop-opacity=".28"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0"/></linearGradient></defs>
             <path d="M0 24 L14 20 L28 22 L42 13 L56 16 L70 9 L84 12 L100 5 L100 32 L0 32Z" fill="url(#spC)"/>
-            <path d="M0 24 L14 20 L28 22 L42 13 L56 16 L70 9 L84 12 L100 5" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M0 24 L14 20 L28 22 L42 13 L56 16 L70 9 L84 12 L100 5" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </article>
 
@@ -172,9 +172,9 @@
             <span class="metric-caption">Elevated risk</span>
           </div>
           <svg class="spark-svg" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="spR" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb7185" stop-opacity=".4"/><stop offset="100%" stop-color="#fb7185" stop-opacity="0"/></linearGradient></defs>
+            <defs><linearGradient id="spR" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e11d48" stop-opacity=".25"/><stop offset="100%" stop-color="#e11d48" stop-opacity="0"/></linearGradient></defs>
             <path d="M0 25 L16 21 L32 23 L48 15 L64 18 L80 8 L100 13 L100 32 L0 32Z" fill="url(#spR)"/>
-            <path d="M0 25 L16 21 L32 23 L48 15 L64 18 L80 8 L100 13" fill="none" stroke="#fb7185" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M0 25 L16 21 L32 23 L48 15 L64 18 L80 8 L100 13" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </article>
 
@@ -191,9 +191,9 @@
             <span class="metric-caption">Pending triage</span>
           </div>
           <svg class="spark-svg" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="spA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5b84b" stop-opacity=".4"/><stop offset="100%" stop-color="#f5b84b" stop-opacity="0"/></linearGradient></defs>
+            <defs><linearGradient id="spA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d97706" stop-opacity=".25"/><stop offset="100%" stop-color="#d97706" stop-opacity="0"/></linearGradient></defs>
             <path d="M0 20 L15 24 L30 16 L45 19 L60 12 L75 15 L100 10 L100 32 L0 32Z" fill="url(#spA)"/>
-            <path d="M0 20 L15 24 L30 16 L45 19 L60 12 L75 15 L100 10" fill="none" stroke="#f5b84b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M0 20 L15 24 L30 16 L45 19 L60 12 L75 15 L100 10" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </article>
 
@@ -210,9 +210,9 @@
             <span class="metric-caption">In-browser</span>
           </div>
           <svg class="spark-svg" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="spG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity=".35"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></linearGradient></defs>
+            <defs><linearGradient id="spG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity=".25"/><stop offset="100%" stop-color="#059669" stop-opacity="0"/></linearGradient></defs>
             <path d="M0 24 L20 22 L40 24 L60 19 L80 21 L100 17 L100 32 L0 32Z" fill="url(#spG)"/>
-            <path d="M0 24 L20 22 L40 24 L60 19 L80 21 L100 17" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M0 24 L20 22 L40 24 L60 19 L80 21 L100 17" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </article>
       </section>
@@ -454,6 +454,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
