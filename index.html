@@ -3,113 +3,264 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090e1a">
-  <link rel="icon" type="image/svg+xml" href="/assets/nids-logo.svg">
-  <meta name="description" content="NIDS network intrusion detection and security monitoring dashboard">
+  <meta name="theme-color" content="#060b14">
+  <link rel="icon" type="image/svg+xml" href="./assets/nids-icon.svg">
+  <link rel="apple-touch-icon" href="./assets/nids-icon.svg">
+  <meta name="description" content="NIDS — Network Intrusion Detection System and Security Operations Dashboard">
   <title>NIDS | Security Operations Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
   <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#overview" aria-label="NIDS home">
-        <img class="brand-logo" src="/assets/nids-logo.svg" alt="NIDS — Network Intrusion Detection System">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#overview" aria-label="NIDS Home">
+        <img class="brand-logo" src="./assets/nids-logo.svg" alt="NIDS — Network Intrusion Detection System">
       </a>
+
       <div class="side-label">WORKSPACE</div>
       <nav class="nav">
-        <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span> Overview</a>
-        <a class="nav-link" href="#traffic"><span class="nav-icon">⌁</span> Traffic analytics</a>
-        <a class="nav-link" href="#events"><span class="nav-icon">◎</span> Security events <span class="nav-count" id="navEventCount">08</span></a>
-        <a class="nav-link" href="#alerts"><span class="nav-icon">♢</span> Alerts</a>
+        <a class="nav-link active" href="#overview">
+          <svg class="nav-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          Overview
+        </a>
+        <a class="nav-link" href="#traffic">
+          <svg class="nav-svg" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Traffic analytics
+        </a>
+        <a class="nav-link" href="#events">
+          <svg class="nav-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Security events
+          <span class="nav-count" id="navEventCount">08</span>
+        </a>
+        <a class="nav-link" href="#alerts">
+          <svg class="nav-svg" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Alerts
+          <span class="nav-count amber" id="navAlertCount">07</span>
+        </a>
       </nav>
+
       <div class="side-label tools-label">SYSTEM</div>
       <nav class="nav">
-        <a class="nav-link" href="#sensors"><span class="nav-icon">⌘</span> Sensors</a>
-        <a class="nav-link" href="#reports"><span class="nav-icon">▤</span> Reports</a>
+        <a class="nav-link" href="#sensors">
+          <svg class="nav-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+          Sensors
+        </a>
+        <button class="nav-link nav-btn-link" type="button" id="openSetupBtn">
+          <svg class="nav-svg" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          Collector setup
+        </button>
       </nav>
+
       <div class="sidebar-bottom">
-        <div class="sensor-card">
-          <div class="sensor-card-top"><span class="pulse-dot"></span> SENSOR STATUS</div>
-          <strong>Awaiting collector</strong>
-          <p>Connect your Python sensor to receive network events.</p>
-          <span class="sensor-tag">DEMO ENVIRONMENT</span>
+        <div class="sensor-card" id="sidebarSensorCard">
+          <div class="sensor-card-top">
+            <span class="pulse-dot amber" id="sidebarDot"></span>
+            <span id="sidebarSensorLabel">SENSOR STATUS</span>
+          </div>
+          <strong id="sidebarSensorState">Awaiting collector</strong>
+          <p id="sidebarSensorText">Run the Python sensor on an authorized network to stream live telemetry.</p>
+          <span class="sensor-tag" id="sidebarSensorTag">DEMO ENVIRONMENT</span>
         </div>
+
         <div class="user-row">
-          <div class="avatar">AD</div>
-          <div><strong>Security Admin</strong><small>Local workspace</small></div>
-          <span class="user-more">•••</span>
+          <div class="avatar">AJ</div>
+          <div>
+            <strong>Ashwin J</strong>
+            <small>Security Admin · SOC</small>
+          </div>
+          <span class="user-badge" title="Workspace online">●</span>
         </div>
       </div>
     </aside>
 
+    <!-- Main Content -->
     <main class="main-content" id="overview">
       <header class="topbar">
-        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
-        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumbCurrent">Overview</strong></div>
+
         <div class="top-actions">
-          <span class="environment"><span class="pulse-dot"></span> DEMO MODE</span>
-          <button class="icon-button" id="refreshBtn" title="Refresh dashboard" aria-label="Refresh">↻</button>
-          <div class="top-avatar">AD</div>
+          <button class="sim-toggle" id="simToggle" type="button" aria-pressed="false" title="Toggle simulated live event feed">
+            <span class="sim-dot"></span>
+            <span id="simLabel">Simulate feed</span>
+          </button>
+          <span class="environment" id="envBadge">
+            <span class="pulse-dot amber"></span>
+            <span id="envText">DEMO MODE</span>
+          </span>
+          <button class="icon-button" id="refreshBtn" type="button" title="Refresh dashboard" aria-label="Refresh dashboard">
+            <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+          <div class="top-avatar" title="Ashwin J">AJ</div>
         </div>
       </header>
 
       <section class="page-heading">
         <div>
-          <div class="eyebrow">SECURITY OPERATIONS CENTER <span class="eyebrow-line"></span></div>
+          <div class="eyebrow">
+            <span class="eyebrow-chip">SOC</span>
+            SECURITY OPERATIONS CENTER
+            <span class="eyebrow-line"></span>
+          </div>
           <h1>Network overview<span class="heading-period">.</span></h1>
-          <p class="page-description">Monitor network activity, investigate suspicious events, and review security alerts.</p>
+          <p class="page-description">Monitor network traffic, triage suspicious packets, and manage intrusion alerts from one workspace.</p>
         </div>
         <div class="heading-actions">
           <span class="last-updated" id="lastUpdated">Updated just now</span>
-          <button class="button button-primary" id="exportBtn"><span>↓</span> Export report</button>
+          <button class="button button-ghost" id="setupHeaderBtn" type="button">
+            <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            Connect sensor
+          </button>
+          <button class="button button-primary" id="exportBtn" type="button">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
         </div>
       </section>
 
-      <div class="notice"><span class="notice-icon">ⓘ</span><div><strong>Demo data is being displayed.</strong> Live monitoring starts after your authorized Python collector and API are connected.</div><button id="dismissNotice" aria-label="Dismiss notice">×</button></div>
+      <div class="notice" id="demoNotice">
+        <span class="notice-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </span>
+        <div><strong>Demo telemetry active.</strong> Events, alerts, and charts use sample data until your authorized Python collector and API are connected.</div>
+        <button id="dismissNotice" type="button" aria-label="Dismiss notice">×</button>
+      </div>
 
+      <!-- KPI Metrics -->
       <section class="metrics-grid" aria-label="Security metrics">
-        <article class="metric-card">
-          <div class="metric-top"><span>Total events</span><span class="metric-icon blue">⌁</span></div>
+        <article class="metric-card accent-cyan">
+          <div class="metric-top">
+            <span>Total events</span>
+            <span class="metric-icon cyan">
+              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </span>
+          </div>
           <div class="metric-value" id="totalEvents">1,284</div>
-          <div class="metric-foot"><span class="metric-neutral">Sample dataset</span><span class="metric-caption">Recorded events</span></div>
-          <div class="sparkline spark-blue"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="metric-foot">
+            <span class="metric-chip cyan">+12.4% sample</span>
+            <span class="metric-caption">In window</span>
+          </div>
+          <svg class="spark-svg" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="spC" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22d3ee" stop-opacity=".4"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 24 L14 20 L28 22 L42 13 L56 16 L70 9 L84 12 L100 5 L100 32 L0 32Z" fill="url(#spC)"/>
+            <path d="M0 24 L14 20 L28 22 L42 13 L56 16 L70 9 L84 12 L100 5" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </article>
-        <article class="metric-card">
-          <div class="metric-top"><span>High / Critical</span><span class="metric-icon red">⌁</span></div>
+
+        <article class="metric-card accent-red">
+          <div class="metric-top">
+            <span>High / Critical</span>
+            <span class="metric-icon red">
+              <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </span>
+          </div>
           <div class="metric-value" id="highEvents">18</div>
-          <div class="metric-foot"><span class="metric-status status-red">Needs review</span><span class="metric-caption">Elevated severity</span></div>
-          <div class="sparkline spark-red"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="metric-foot">
+            <span class="metric-chip red">Needs review</span>
+            <span class="metric-caption">Elevated risk</span>
+          </div>
+          <svg class="spark-svg" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="spR" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb7185" stop-opacity=".4"/><stop offset="100%" stop-color="#fb7185" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 25 L16 21 L32 23 L48 15 L64 18 L80 8 L100 13 L100 32 L0 32Z" fill="url(#spR)"/>
+            <path d="M0 25 L16 21 L32 23 L48 15 L64 18 L80 8 L100 13" fill="none" stroke="#fb7185" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </article>
-        <article class="metric-card">
-          <div class="metric-top"><span>Open alerts</span><span class="metric-icon amber">♢</span></div>
+
+        <article class="metric-card accent-amber">
+          <div class="metric-top">
+            <span>Open alerts</span>
+            <span class="metric-icon amber">
+              <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </span>
+          </div>
           <div class="metric-value" id="openAlerts">07</div>
-          <div class="metric-foot"><span class="metric-status status-amber">Unresolved</span><span class="metric-caption">Require attention</span></div>
-          <div class="sparkline spark-amber"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="metric-foot">
+            <span class="metric-chip amber">Unresolved</span>
+            <span class="metric-caption">Pending triage</span>
+          </div>
+          <svg class="spark-svg" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="spA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5b84b" stop-opacity=".4"/><stop offset="100%" stop-color="#f5b84b" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 20 L15 24 L30 16 L45 19 L60 12 L75 15 L100 10 L100 32 L0 32Z" fill="url(#spA)"/>
+            <path d="M0 20 L15 24 L30 16 L45 19 L60 12 L75 15 L100 10" fill="none" stroke="#f5b84b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </article>
-        <article class="metric-card">
-          <div class="metric-top"><span>Active sensors</span><span class="metric-icon green">⌖</span></div>
+
+        <article class="metric-card accent-green">
+          <div class="metric-top">
+            <span>Active sensors</span>
+            <span class="metric-icon green">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"/></svg>
+            </span>
+          </div>
           <div class="metric-value" id="activeSensors">00<span class="metric-unit"> / 01</span></div>
-          <div class="metric-foot"><span class="metric-status status-muted">Not connected</span><span class="metric-caption">Collector health</span></div>
-          <div class="sparkline spark-green"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="metric-foot">
+            <span class="metric-chip muted" id="sensorMetricChip">Offline</span>
+            <span class="metric-caption">Collector health</span>
+          </div>
+          <svg class="spark-svg" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="spG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity=".35"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 24 L20 22 L40 24 L60 19 L80 21 L100 17 L100 32 L0 32Z" fill="url(#spG)"/>
+            <path d="M0 24 L20 22 L40 24 L60 19 L80 21 L100 17" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </article>
       </section>
 
+      <!-- Traffic + Protocol -->
       <section class="content-grid" id="traffic">
         <article class="panel traffic-panel">
-          <div class="panel-header">
-            <div><div class="panel-kicker">NETWORK ACTIVITY</div><h2>Traffic &amp; event volume</h2></div>
-            <div class="chart-legend"><span><i class="legend-blue"></i> Events</span><span><i class="legend-purple"></i> Baseline</span></div>
+          <div class="panel-header traffic-head">
+            <div>
+              <div class="panel-kicker">NETWORK ACTIVITY</div>
+              <h2>Traffic &amp; event volume</h2>
+            </div>
+            <div class="range-tabs" role="tablist" aria-label="Time range">
+              <button class="range-tab active" data-range="24h" role="tab" aria-selected="true" type="button">24H</button>
+              <button class="range-tab" data-range="7d" role="tab" aria-selected="false" type="button">7D</button>
+              <button class="range-tab" data-range="30d" role="tab" aria-selected="false" type="button">30D</button>
+            </div>
           </div>
-          <div class="chart-summary"><strong>1,284</strong><span>events in sample window</span></div>
-          <div class="chart-wrap"><canvas id="trafficChart" aria-label="Sample network event volume chart"></canvas></div>
-          <div class="chart-axis"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>Now</span></div>
+
+          <div class="chart-meta-row">
+            <div class="chart-summary">
+              <strong id="chartTotal">1,284</strong>
+              <span id="chartWindowLabel">events in last 24 hours (sample)</span>
+            </div>
+            <div class="chart-legend">
+              <span><i class="legend-cyan"></i> Events</span>
+              <span><i class="legend-indigo"></i> Baseline</span>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <canvas id="trafficChart" aria-label="Sample network event volume chart"></canvas>
+            <div class="chart-tooltip" id="chartTooltip" aria-hidden="true"></div>
+          </div>
+          <div class="chart-axis" id="chartAxis"></div>
         </article>
+
         <article class="panel protocol-panel">
-          <div class="panel-header"><div><div class="panel-kicker">PROTOCOL BREAKDOWN</div><h2>Traffic mix</h2></div><button class="more-button" aria-label="More options">•••</button></div>
-          <div class="donut-area"><div class="donut-chart"><div class="donut-center"><strong>100%</strong><span>Sample traffic</span></div></div></div>
+          <div class="panel-header">
+            <div>
+              <div class="panel-kicker">PROTOCOL BREAKDOWN</div>
+              <h2>Traffic mix</h2>
+            </div>
+            <span class="proto-pill">Sample</span>
+          </div>
+          <div class="donut-area">
+            <div class="donut-chart">
+              <div class="donut-center">
+                <strong id="donutTotal">1.28k</strong>
+                <span>Packets</span>
+              </div>
+            </div>
+          </div>
           <div class="protocol-list">
             <div><span class="protocol-name"><i class="protocol-dot tcp"></i>TCP</span><strong>54%</strong><span class="protocol-bar"><i style="width:54%"></i></span></div>
             <div><span class="protocol-name"><i class="protocol-dot udp"></i>UDP</span><strong>27%</strong><span class="protocol-bar"><i style="width:27%"></i></span></div>
@@ -119,28 +270,142 @@
         </article>
       </section>
 
+      <!-- Security Events Table -->
       <section class="panel events-panel" id="events">
         <div class="panel-header events-heading">
-          <div><div class="panel-kicker">THREAT INTELLIGENCE</div><h2>Recent security events</h2><p class="panel-subtitle">Review and filter the latest sample detections.</p></div>
-          <div class="table-actions"><label class="search-box"><span>⌕</span><input id="eventSearch" type="search" placeholder="Search IP or event..." aria-label="Search events"></label><select id="severityFilter" aria-label="Filter by severity"><option value="all">All severity</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
+          <div>
+            <div class="panel-kicker">THREAT INTELLIGENCE</div>
+            <h2>Recent security events</h2>
+            <p class="panel-subtitle">Click any row to inspect details, copy IPs, or update triage status.</p>
+          </div>
+          <div class="table-actions">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="eventSearch" type="search" placeholder="Search IP, event, protocol..." aria-label="Search events">
+            </label>
+            <select id="severityFilter" aria-label="Filter by severity">
+              <option value="all">All severity</option>
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
         </div>
-        <div class="table-scroll"><table><thead><tr><th>EVENT</th><th>SOURCE IP</th><th>DESTINATION IP</th><th>PROTOCOL</th><th>SEVERITY</th><th>DETECTED</th></tr></thead><tbody id="eventsBody"></tbody></table></div>
-        <div class="table-footer"><span id="eventCount">Showing 8 sample events</span><span>Sample records <span class="footer-dot">•</span> Not live telemetry</span></div>
+
+        <div class="chip-filter-row" id="sevChips" aria-label="Quick severity filters">
+          <button type="button" class="sev-chip active" data-sev="all">All</button>
+          <button type="button" class="sev-chip crit" data-sev="critical">Critical</button>
+          <button type="button" class="sev-chip high" data-sev="high">High</button>
+          <button type="button" class="sev-chip med" data-sev="medium">Medium</button>
+          <button type="button" class="sev-chip low" data-sev="low">Low</button>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th><button type="button" class="sort-btn" data-sort="name">EVENT <span class="sort-ind">⇅</span></button></th>
+                <th>SOURCE IP</th>
+                <th>DESTINATION IP</th>
+                <th><button type="button" class="sort-btn" data-sort="protocol">PROTOCOL <span class="sort-ind">⇅</span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="severity">SEVERITY <span class="sort-ind">⇅</span></button></th>
+                <th>STATUS</th>
+                <th><button type="button" class="sort-btn" data-sort="time">DETECTED <span class="sort-ind">⇅</span></button></th>
+              </tr>
+            </thead>
+            <tbody id="eventsBody"></tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <span id="eventCount">Showing 8 of 8 sample events</span>
+          <span>Click a row to inspect <span class="footer-dot">•</span> Sample records</span>
+        </div>
       </section>
 
+      <!-- Bottom Grid -->
       <section class="bottom-grid" id="alerts">
         <article class="panel alert-panel">
-          <div class="panel-header"><div><div class="panel-kicker">REQUIRES ATTENTION</div><h2>Latest alerts</h2></div><a href="#events" class="text-link">View events ↗</a></div>
+          <div class="panel-header">
+            <div>
+              <div class="panel-kicker">REQUIRES ATTENTION</div>
+              <h2>Latest alerts</h2>
+            </div>
+            <a href="#events" class="text-link">View events ↗</a>
+          </div>
           <div class="alert-list" id="alertList"></div>
         </article>
+
         <article class="panel sensor-panel" id="sensors">
-          <div class="panel-header"><div><div class="panel-kicker">COLLECTOR HEALTH</div><h2>Sensor status</h2></div><span class="status-pill offline"><i></i> Offline</span></div>
-          <div class="sensor-empty"><div class="sensor-graphic">⌁</div><strong>No collector connected</strong><p>Your dashboard is ready. Run the Python collector on a network you own or are authorized to monitor, then connect its API.</p><a href="README.md" class="text-link">View setup guide ↗</a></div>
+          <div class="panel-header">
+            <div>
+              <div class="panel-kicker">COLLECTOR HEALTH</div>
+              <h2>Sensor status</h2>
+            </div>
+            <span class="status-pill offline" id="sensorStatusPill"><i></i> Offline</span>
+          </div>
+          <div class="sensor-empty">
+            <div class="sensor-graphic">
+              <img src="./assets/nids-icon.svg" alt="NIDS shield icon">
+            </div>
+            <strong id="sensorTitle">No collector connected</strong>
+            <p id="sensorCopy">Your dashboard is ready. Run the Python collector on a network you own or are authorized to monitor, then link its API endpoint.</p>
+            <div class="sensor-btns">
+              <button type="button" class="button button-primary" id="openSetupBtn2">Connect Collector</button>
+              <a href="https://github.com/ashwin27-debug/NIDS-CyberSecurity#readme" target="_blank" rel="noopener noreferrer" class="text-link">Setup Guide ↗</a>
+            </div>
+          </div>
         </article>
       </section>
-      <footer class="footer" id="reports"><span>© 2026 NIDS · Network Intrusion Detection System</span><span>Dashboard UI · Demo mode</span></footer>
+
+      <footer class="footer" id="reports">
+        <span>© 2026 <strong>NIDS</strong> · Network Intrusion Detection System · Built by Ashwin J</span>
+        <span id="footerMode">SOC Dashboard v2.0 · Demo Mode</span>
+      </footer>
     </main>
   </div>
+
+  <!-- Incident Detail Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="incidentDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="panel-kicker">INCIDENT INSPECTION</div>
+        <h3 id="drawerTitle">Event Details</h3>
+      </div>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close panel">×</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Collector Setup Modal -->
+  <div class="modal-backdrop" id="setupModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+      <button type="button" class="drawer-close modal-x" id="setupClose" aria-label="Close setup guide">×</button>
+      <div class="panel-kicker">PYTHON COLLECTOR</div>
+      <h3 id="setupTitle">Connect an authorized sensor</h3>
+      <p class="modal-sub">Run the collector on a lab machine or network you own/are authorized to monitor. Never commit secrets to GitHub.</p>
+      <div class="code-box">
+        <div class="code-box-head">
+          <span>collector/agent.py</span>
+          <button type="button" class="mini-copy" id="copySetupBtn">Copy</button>
+        </div>
+        <pre id="setupCmd">cd collector
+pip install -r requirements.txt
+cp .env.example .env
+python agent.py</pre>
+      </div>
+      <div class="modal-note">
+        <strong>Architecture:</strong> Lab Network → Python Collector → Authenticated <code>/api/ingest</code> → Neon PostgreSQL → Dashboard.
+      </div>
+      <div class="modal-actions">
+        <a href="https://github.com/ashwin27-debug/NIDS-CyberSecurity/tree/main/collector" target="_blank" rel="noopener noreferrer" class="button button-primary">Open collector/ on GitHub ↗</a>
+        <button type="button" class="button button-ghost" id="setupDoneBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>
 </html>
